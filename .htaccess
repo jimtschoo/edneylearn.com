@@ -12,3 +12,29 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
+
+# v4.0 — 301 redirects for retired pages
+RedirectPermanent /workflow-consultants.html /practitioners
+RedirectPermanent /licensing.html /permissions
+RedirectPermanent /ai-capability.html /
+RedirectPermanent /ai-enabled-vs-ai-augmented.html /
+RedirectPermanent /method.html /
+RedirectPermanent /who-its-for.html /
+RedirectPermanent /for-professionals.html /
+RedirectPermanent /for-managers-teams.html /
+RedirectPermanent /for-smes.html /
+RedirectPermanent /for-institutions.html /
+RedirectPermanent /workflows.html /
+RedirectPermanent /workflow-project-managers.html /
+RedirectPermanent /workflow-authors.html /
+RedirectPermanent /architect.html /
+RedirectPermanent /workflow-managers-teams.html /
+RedirectPermanent /workflow-future-pathways.html /
+RedirectPermanent /programmes.html /
+RedirectPermanent /workshops.html /
+RedirectPermanent /coaching.html /
+RedirectPermanent /microcredentials.html /
+RedirectPermanent /benchmark.html /
+RedirectPermanent /insights.html /
+RedirectPermanent /codification.html /
+RedirectPermanent /workflow-experts.html /
