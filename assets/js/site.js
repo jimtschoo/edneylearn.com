@@ -21,6 +21,7 @@
           '<li><a href="/practitioners">For practitioners</a></li>' +
           '<li><a href="/about.html">About</a></li>' +
           '<li><a href="/evidence.html">Evidence</a></li>' +
+          '<li><a href="/publications">Publications</a></li>' +
           '<li><a href="/contact.html">Contact</a></li>' +
         '</ul>' +
       '</nav>' +
@@ -43,6 +44,7 @@
             '<li><a href="/permissions">Permissions</a></li>' +
             '<li><a href="/about.html">About</a></li>' +
             '<li><a href="/evidence.html">Evidence</a></li>' +
+            '<li><a href="/publications">Publications</a></li>' +
             '<li><a href="/contact.html">Contact</a></li>' +
           '</ul>' +
         '</div>' +
