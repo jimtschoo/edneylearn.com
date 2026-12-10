@@ -36,6 +36,7 @@
           '<div class="footer-brand">Edney <em>Learn</em></div>' +
           '<p class="footer-note">Edney Learn helps experienced practitioners build better developmental businesses.</p>' +
           '<p class="footer-note mt-2">Founder website: <a href="https://drjimchoo.com/">Dr Jim Choo</a></p>' +
+          '<p class="footer-note mt-2">We are at an early, exploratory stage. We don\'t promise sales, revenue or client outcomes.</p>' +
         '</div>' +
         '<div>' +
           '<h4>Links</h4>' +
