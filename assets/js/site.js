@@ -1,4 +1,4 @@
-/* Edney Learn — site chrome (v4.0)
+/* Edney Learn — site chrome (v4.1)
    Header and footer are injected from here so that navigation, status labels and
    footer links have exactly one source of truth across all pages.
    When this is rebuilt on a real stack these become template partials.
@@ -18,7 +18,7 @@
       '<nav class="nav" id="primary-nav" aria-label="Primary">' +
         '<ul>' +
           '<li><a href="/">Home</a></li>' +
-          '<li><a href="/practitioners">For practitioners</a></li>' +
+          '<li><a href="/practitioners">Your offering</a></li>' +
           '<li><a href="/about.html">About</a></li>' +
           '<li><a href="/evidence.html">Evidence</a></li>' +
           '<li><a href="/publications">Publications</a></li>' +
@@ -34,17 +34,17 @@
       '<div class="footer-grid">' +
         '<div>' +
           '<div class="footer-brand">Edney <em>Learn</em></div>' +
-          '<p class="footer-note">A capability-building education company. We license and support The Self-Curriculum System.</p>' +
+          '<p class="footer-note">Edney Learn helps experienced practitioners build better developmental businesses.</p>' +
           '<p class="footer-note mt-2">Founder website: <a href="https://drjimchoo.com/">Dr Jim Choo</a></p>' +
         '</div>' +
         '<div>' +
           '<h4>Links</h4>' +
           '<ul>' +
-            '<li><a href="/practitioners">For practitioners</a></li>' +
-            '<li><a href="/permissions">Permissions</a></li>' +
+            '<li><a href="/practitioners">Your offering</a></li>' +
             '<li><a href="/about.html">About</a></li>' +
             '<li><a href="/evidence.html">Evidence</a></li>' +
             '<li><a href="/publications">Publications</a></li>' +
+            '<li><a href="/permissions">Permissions</a></li>' +
             '<li><a href="/contact.html">Contact</a></li>' +
           '</ul>' +
         '</div>' +
