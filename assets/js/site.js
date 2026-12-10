@@ -18,7 +18,7 @@
       '<nav class="nav" id="primary-nav" aria-label="Primary">' +
         '<ul>' +
           '<li><a href="/">Home</a></li>' +
-          '<li><a href="/practitioners">Your offering</a></li>' +
+          '<li><a href="/practitioners">Services</a></li>' +
           '<li><a href="/about.html">About</a></li>' +
           '<li><a href="/evidence.html">Evidence</a></li>' +
           '<li><a href="/publications">Publications</a></li>' +
@@ -40,7 +40,7 @@
         '<div>' +
           '<h4>Links</h4>' +
           '<ul>' +
-            '<li><a href="/practitioners">Your offering</a></li>' +
+            '<li><a href="/practitioners">Services</a></li>' +
             '<li><a href="/about.html">About</a></li>' +
             '<li><a href="/evidence.html">Evidence</a></li>' +
             '<li><a href="/publications">Publications</a></li>' +
