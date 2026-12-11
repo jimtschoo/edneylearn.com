@@ -657,3 +657,11 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: clamp(38px, 5vw,
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em;
   text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
 }
+
+/* v5.0 — brand signature line under the H1 */
+.signature { font-weight: 600; letter-spacing: .02em; color: var(--accent, #1f5c4a); margin: -4px 0 18px; font-size: 1.05rem; }
+
+/* v5.0.3 — light buttons on dark (ink) sections: high-contrast label; hover darkens background and lightens text */
+.section--ink a.btn--light, .section--ink a.btn--light:visited { background: #FDFCF8; color: var(--accent-deep); border-color: #FDFCF8; }
+.section--ink a.btn--light:hover, .section--ink a.btn--light:focus-visible { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.section--ink a.btn--ghost:hover, .section--ink a.btn--ghost:focus-visible { background: #24382F; color: #FFFFFF !important; border-color: #6F8A7E !important; }

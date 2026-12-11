@@ -1,4 +1,4 @@
-/* Edney Learn — site chrome (v4.1)
+/* Edney Learn — site chrome (v5.0)
    Header and footer are injected from here so that navigation, status labels and
    footer links have exactly one source of truth across all pages.
    When this is rebuilt on a real stack these become template partials.
@@ -18,10 +18,12 @@
       '<nav class="nav" id="primary-nav" aria-label="Primary">' +
         '<ul>' +
           '<li><a href="/">Home</a></li>' +
-          '<li><a href="/practitioners">Services</a></li>' +
-          '<li><a href="/about.html">About</a></li>' +
-          '<li><a href="/evidence.html">Evidence</a></li>' +
+          '<li><a href="/approach">Our approach</a></li>' +
+          '<li><a href="/services">Services</a></li>' +
+          '<li><a href="/practitioners">For practitioners</a></li>' +
+          '<li><a href="/organisations">For organisations</a></li>' +
           '<li><a href="/publications">Publications</a></li>' +
+          '<li><a href="/about.html">About</a></li>' +
           '<li><a href="/contact.html">Contact</a></li>' +
         '</ul>' +
       '</nav>' +
@@ -34,14 +36,17 @@
       '<div class="footer-grid">' +
         '<div>' +
           '<div class="footer-brand">Edney <em>Learn</em></div>' +
-          '<p class="footer-note">Edney Learn helps experienced practitioners build better developmental businesses.</p>' +
-          '<p class="footer-note mt-2">Founder website: <a href="https://drjimchoo.com/">Dr Jim Choo</a></p>' +
-          '<p class="footer-note mt-2">We are at an early, exploratory stage. We don\'t promise sales, revenue or client outcomes.</p>' +
+          '<p class="footer-note"><strong>Beyond learning. Build lasting capability.</strong></p>' +
+          '<p class="footer-note mt-2">Founder website: <a href="https://drjimchoo.com/">Jim Choo, Ph.D.</a></p>' +
+          '<p class="footer-note mt-2">13-1 Jln Dagangan 9, Pusat Bandar Bertam Perdana, 13200 Kepala Batas, Penang, Malaysia.</p>' +
         '</div>' +
         '<div>' +
           '<h4>Links</h4>' +
           '<ul>' +
-            '<li><a href="/practitioners">Services</a></li>' +
+            '<li><a href="/approach">Our approach</a></li>' +
+            '<li><a href="/services">Services</a></li>' +
+            '<li><a href="/practitioners">For practitioners</a></li>' +
+            '<li><a href="/organisations">For organisations</a></li>' +
             '<li><a href="/about.html">About</a></li>' +
             '<li><a href="/evidence.html">Evidence</a></li>' +
             '<li><a href="/publications">Publications</a></li>' +
