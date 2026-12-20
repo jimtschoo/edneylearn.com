@@ -1,4 +1,4 @@
-/* Edney Learn — site chrome (v5.2.1)
+/* Edney Learn — site chrome (v5.2.2)
    Header and footer are injected from here so that navigation, status labels and
    footer links have exactly one source of truth across all pages.
    When this is rebuilt on a real stack these become template partials.
@@ -111,6 +111,21 @@
     if (href === here || (here === '/' && href === '/') || (here === '' && href === '/')) {
       a.setAttribute('aria-current', 'page');
     }
+  });
+
+  /* ------------------------------------------------------------------
+     Email links: the address is put together only when a visitor uses the
+     link, so it does not appear in page source for harvesters to collect.
+     Markup: <a href="/contact.html" data-mail="subject=...&amp;body=...">.
+     Without JavaScript the link opens the Contact page instead.
+     ------------------------------------------------------------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mail]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var query = a.getAttribute('data-mail');
+      var to = ['edneylearn', ['gmail', 'com'].join('.')].join(String.fromCharCode(64));
+      location.href = 'mail' + 'to:' + to + (query ? '?' + query : '');
+    });
   });
 
   /* ------------------------------------------------------------------
