@@ -10,11 +10,16 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 # v5.2 — Publications merged into Our approach (NE keeps the #books anchor)
 RewriteRule ^publications(/|/index\.html)?$ /approach/#books [R=301,NE,L]
 
+# v5.2.3 — Trailing slash on a .html page: send /about/ to /about.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^/]+)/$ /$1.html [R=301,L]
+
 # Extensionless URLs — if /path has no extension and /path.html exists, serve it
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+)$ $1.html [L]
+RewriteRule ^([^/]+)$ $1.html [L]
 
 # v4.0 — 301 redirects for retired pages
 RedirectPermanent /workflow-consultants.html /practitioners
