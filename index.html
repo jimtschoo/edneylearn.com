@@ -19,28 +19,56 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Edney Learn",
-  "legalName": "Edney Learn PLT",
-  "url": "https://edneylearn.com/",
-  "slogan": "Learning should change what people are capable of doing.",
-  "description": "Edney Learn is a human capability development company. Methodology-led, solution-neutral and outcome-driven, it helps practitioners and organisations design development that builds capability people can demonstrate and use on their own.",
-  "email": "edneylearn@gmail.com",
-  "founder": {
-    "@type": "Person",
-    "name": "Jim Choo",
-    "honorificSuffix": "Ph.D.",
-    "url": "https://drjimchoo.com/",
-    "sameAs": ["https://drjimchoo.com/"]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Edney Learn",
-  "url": "https://edneylearn.com/"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://edneylearn.com/#organization",
+      "name": "Edney Learn",
+      "legalName": "Edney Learn PLT",
+      "url": "https://edneylearn.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://edneylearn.com/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "slogan": "Learning should change what people are capable of doing.",
+      "description": "Edney Learn is a human capability development company. Methodology-led, solution-neutral and outcome-driven, it helps practitioners and organisations design development that builds capability people can demonstrate and use on their own.",
+      "email": "edneylearn@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "13-1 Jln Dagangan 9, Pusat Bandar Bertam Perdana",
+        "addressLocality": "Kepala Batas",
+        "addressRegion": "Penang",
+        "postalCode": "13200",
+        "addressCountry": "MY"
+      },
+      "founder": { "@id": "https://drjimchoo.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://drjimchoo.com/#person",
+      "name": "Jim Choo",
+      "honorificSuffix": "Ph.D.",
+      "jobTitle": "Founder",
+      "description": "Founder of Edney Learn, author of The Self-Curriculum and PAPER, and developer of the SALAD Method. Holds a PhD in Curriculum and Pedagogy Innovation, after a career in global technology companies.",
+      "url": "https://drjimchoo.com/",
+      "sameAs": ["https://drjimchoo.com/"],
+      "worksFor": { "@id": "https://edneylearn.com/#organization" },
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "PhD in Curriculum and Pedagogy Innovation"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://edneylearn.com/#website",
+      "name": "Edney Learn",
+      "url": "https://edneylearn.com/",
+      "publisher": { "@id": "https://edneylearn.com/#organization" }
+    }
+  ]
 }
 </script>
 </head>
