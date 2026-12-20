@@ -1,4 +1,4 @@
-/* Edney Learn — site chrome (v5.2.2)
+/* Edney Learn — site chrome (v5.2.5)
    Header and footer are injected from here so that navigation, status labels and
    footer links have exactly one source of truth across all pages.
    When this is rebuilt on a real stack these become template partials.
@@ -114,17 +114,45 @@
   });
 
   /* ------------------------------------------------------------------
-     Email links: the address is put together only when a visitor uses the
-     link, so it does not appear in page source for harvesters to collect.
+     Email links: the address is put together only when a visitor points at,
+     focuses or taps the link, so it does not appear in page source for
+     harvesters to collect. From then on it is an ordinary mailto: link.
+     After a click, a short note offers Gmail and the address, because a
+     page cannot tell whether the visitor's device has an email app.
      Markup: <a href="/contact.html" data-mail="subject=...&amp;body=...">.
      Without JavaScript the link opens the Contact page instead.
      ------------------------------------------------------------------ */
+  function mailAddress() {
+    return ['edneylearn', ['gmail', 'com'].join('.')].join(String.fromCharCode(64));
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-mail]'), function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var query = a.getAttribute('data-mail');
-      var to = ['edneylearn', ['gmail', 'com'].join('.')].join(String.fromCharCode(64));
-      location.href = 'mail' + 'to:' + to + (query ? '?' + query : '');
+    var query = a.getAttribute('data-mail');
+
+    function arm() {
+      a.href = 'mail' + 'to:' + mailAddress() + (query ? '?' + query : '');
+    }
+    ['pointerenter', 'pointerdown', 'touchstart', 'focus', 'click'].forEach(function (type) {
+      a.addEventListener(type, arm, type === 'touchstart' ? { passive: true } : false);
+    });
+
+    a.addEventListener('click', function () {
+      if (a.mailNote) return;
+      var note = document.createElement('p');
+      var gmail = document.createElement('a');
+      note.className = 'small mt-1';
+      note.setAttribute('role', 'status');
+      gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(mailAddress()) +
+        (query ? '&' + query.replace(/^subject=/, 'su=') : '');
+      gmail.target = '_blank';
+      gmail.rel = 'noopener';
+      gmail.textContent = 'Open it in Gmail';
+      note.appendChild(document.createTextNode("Email didn't open? "));
+      note.appendChild(gmail);
+      note.appendChild(document.createTextNode(', or write to ' + mailAddress() + '.'));
+      var after = a.closest('.btn-row') || a.closest('p') || a;
+      after.parentNode.insertBefore(note, after.nextSibling);
+      a.mailNote = note;
     });
   });
 
