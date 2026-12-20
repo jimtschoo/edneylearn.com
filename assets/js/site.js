@@ -1,4 +1,4 @@
-/* Edney Learn — site chrome (v5.0)
+/* Edney Learn — site chrome (v5.1)
    Header and footer are injected from here so that navigation, status labels and
    footer links have exactly one source of truth across all pages.
    When this is rebuilt on a real stack these become template partials.
@@ -60,6 +60,7 @@
             '<li><a href="/privacy.html">Privacy</a></li>' +
             '<li><a href="/terms.html">Terms</a></li>' +
             '<li><a href="/ai-use.html">AI use disclosure</a></li>' +
+            '<li><button type="button" class="footer-link" data-cookie-settings>Cookie settings</button></li>' +
           '</ul>' +
         '</div>' +
       '</div>' +
@@ -110,6 +111,90 @@
     if (href === here || (here === '/' && href === '/') || (here === '' && href === '/')) {
       a.setAttribute('aria-current', 'page');
     }
+  });
+
+  /* ------------------------------------------------------------------
+     Analytics: Google Tag Manager (Google Analytics 4), opt-in only.
+     Nothing is requested from Google until the visitor accepts, which is
+     what /privacy.html promises. Do not add the GTM <noscript> iframe:
+     it would load without consent. Runs on the live domain only, so
+     local previews never reach the reports.
+     ------------------------------------------------------------------ */
+  var GTM_ID = 'GTM-NJ5KW9HJ';
+  var CONSENT_KEY = 'el-analytics-consent';
+  var IS_LIVE = /(^|\.)edneylearn\.com$/.test(location.hostname);
+  var gtmLoaded = false;
+
+  function readConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+  function saveConsent(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* asked again next page */ }
+  }
+
+  function loadAnalytics() {
+    if (gtmLoaded || !IS_LIVE) return;
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(name)) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  function showConsentBar(moveFocus) {
+    if (document.querySelector('.consent-bar')) return;
+    var opener = document.activeElement;
+    var bar = document.createElement('section');
+    bar.className = 'consent-bar';
+    bar.setAttribute('aria-label', 'Analytics cookies');
+    bar.innerHTML =
+      '<p>May we use Google Analytics cookies to see which pages are useful? They are off unless you accept. <a href="/privacy.html#cookies">Privacy notice</a></p>' +
+      '<div class="consent-actions">' +
+        '<button type="button" class="btn btn--sm btn--ghost" data-consent="declined">Decline</button>' +
+        '<button type="button" class="btn btn--sm btn--ghost" data-consent="accepted">Accept</button>' +
+      '</div>';
+    bar.addEventListener('click', function (e) {
+      var choice = e.target.getAttribute('data-consent');
+      if (!choice) return;
+      saveConsent(choice);
+      bar.parentNode.removeChild(bar);
+      if (choice === 'accepted') {
+        loadAnalytics();
+      } else {
+        clearAnalyticsCookies();
+        if (gtmLoaded) { location.reload(); return; }
+      }
+      if (moveFocus && opener && opener.focus) opener.focus();
+    });
+    document.body.appendChild(bar);
+    if (moveFocus) bar.querySelector('button').focus();
+  }
+
+  var consent = readConsent();
+  if (consent === 'accepted') loadAnalytics();
+  else if (consent !== 'declined') showConsentBar(false);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cookie-settings]'), function (b) {
+    b.addEventListener('click', function () { showConsentBar(true); });
   });
 
 })();
