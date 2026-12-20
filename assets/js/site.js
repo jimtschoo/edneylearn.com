@@ -1,4 +1,4 @@
-/* Edney Learn — site chrome (v5.1)
+/* Edney Learn — site chrome (v5.2)
    Header and footer are injected from here so that navigation, status labels and
    footer links have exactly one source of truth across all pages.
    When this is rebuilt on a real stack these become template partials.
@@ -22,7 +22,7 @@
           '<li><a href="/services">Services</a></li>' +
           '<li><a href="/practitioners">For practitioners</a></li>' +
           '<li><a href="/organisations">For organisations</a></li>' +
-          '<li><a href="/publications">Publications</a></li>' +
+          '<li><a href="https://articles.edneylearn.com/">Articles</a></li>' +
           '<li><a href="/about.html">About</a></li>' +
           '<li><a href="/contact.html">Contact</a></li>' +
         '</ul>' +
@@ -49,7 +49,7 @@
             '<li><a href="/organisations">For organisations</a></li>' +
             '<li><a href="/about.html">About</a></li>' +
             '<li><a href="/evidence.html">Evidence</a></li>' +
-            '<li><a href="/publications">Publications</a></li>' +
+            '<li><a href="https://articles.edneylearn.com/">Articles</a></li>' +
             '<li><a href="/permissions">Permissions</a></li>' +
             '<li><a href="/contact.html">Contact</a></li>' +
           '</ul>' +

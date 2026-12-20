@@ -687,3 +687,12 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: clamp(38px, 5vw,
 .faq-answer > p { margin: 10px 0 0; }
 .faq-answer [itemprop="text"] p { margin: 0; }
 @media (max-width: 600px) { .faq-answer { padding-right: 4px; } }
+
+/* Books within the method section (Our approach) */
+.books-head { margin-top: 54px; max-width: var(--max-prose); }
+.book-detail { border-top: 1px solid var(--rule); margin-top: 8px; padding-top: 20px; }
+.book-label { font-size: 13px !important; font-weight: 600; color: var(--gold) !important; margin-bottom: 6px; }
+.book-detail h4 { font-size: 20px; margin-bottom: 4px; }
+.book-sub { font-style: italic; }
+.book-meta { font-size: 14px !important; margin-bottom: 0; }
+#books, #self-curriculum, #paper { scroll-margin-top: 96px; }
