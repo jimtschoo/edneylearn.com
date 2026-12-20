@@ -120,7 +120,7 @@
      it would load without consent. Runs on the live domain only, so
      local previews never reach the reports.
      ------------------------------------------------------------------ */
-  var GTM_ID = 'GTM-NJ5KW9HJ';
+  var GTM_ID = 'GTM-5PFCW7PR';
   var CONSENT_KEY = 'el-analytics-consent';
   var IS_LIVE = /(^|\.)edneylearn\.com$/.test(location.hostname);
   var gtmLoaded = false;
