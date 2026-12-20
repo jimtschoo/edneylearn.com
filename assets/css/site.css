@@ -672,3 +672,18 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: clamp(38px, 5vw,
 .consent-actions { display: flex; gap: 10px; }
 .footer-link { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .footer-link:hover { text-decoration: underline; }
+
+/* v5.1.3 — FAQ accordion (native details/summary; answers stay in the HTML when collapsed) */
+.faq { max-width: var(--max-prose); border-top: 1px solid var(--rule); }
+.faq-item { border-bottom: 1px solid var(--rule); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 4px; cursor: pointer; list-style: none; }
+.faq-item summary:focus-visible { outline-offset: -2px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 { margin: 0; max-width: none; font-size: clamp(18px, 1.9vw, 21px); }
+.faq-item summary:hover h3 { color: var(--accent); }
+.faq-item summary::after { content: "+"; flex: none; width: 24px; text-align: center; font-size: 26px; line-height: 1; color: var(--accent); }
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-answer { padding: 0 48px 22px 4px; }
+.faq-answer > p { margin: 10px 0 0; }
+.faq-answer [itemprop="text"] p { margin: 0; }
+@media (max-width: 600px) { .faq-answer { padding-right: 4px; } }
